@@ -55,7 +55,6 @@ func HandleStdinToConn(conn net.Conn, wg *sync.WaitGroup) {
 	} else {
 		log.Println("EOF from STDIN (Ctrl+D pressed)")
 	}
-	// Close the write side
 	if tcpConn, ok := conn.(*net.TCPConn); ok {
 		tcpConn.CloseWrite()
 	}
